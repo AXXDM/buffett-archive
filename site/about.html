@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>来源说明 · 巴菲特档案</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body><div class="wrap">
+<header class="masthead">
+  <div class="mast-row">
+    <div>
+      <div class="mast-date">Reference Dossier · 1930—2026</div>
+      <div class="mast-title">巴菲特档案</div>
+      <div class="mast-sub">一封一封写出来的六十年 · 金句 / 时间线 / 致股东信 / 决策记录</div>
+    </div>
+  </div>
+  <nav class="top"><a href="index.html" class="">首页</a><a href="quotes.html" class="">语录</a><a href="timeline.html" class="">时间线</a><a href="letters.html" class="">致股东信</a><a href="partner.html" class="">合伙人信</a><a href="curated.html" class="">导读</a><a href="search.html" class="">全文检索</a><a href="cases.html" class="">决策档案</a><a href="about.html" class="on">来源说明</a></nav>
+</header>
+
+<h2 class="sec">这份档案是怎么做的</h2>
+<p class="sec-note">三条规矩，比收录多少条更重要。</p>
+
+<div class="doubt">
+<div class="d-item"><b>一、金句只收能溯源的</b><div class="why">A 级＝他署名的致股东信、署名文章、书籍、录音录像，或同期一手报道；B 级＝经他配合的传记、在场记者的记录、他授权的汇编，原话可能被润色。查不到一次文献的，一律进存疑区。</div></div>
+<div class="d-item"><b>二、时间线只收可核实的</b><div class="why">维基条目顶部现在挂着「本人刚去世、内容正被密集编辑」的告示。讣告类事实（死亡时间、继任安排）已稳定；金额类数字两周内仍可能修订，引用请带「截至 2026-12-02」。</div></div>
+<div class="d-item"><b>三、不补写</b><div class="why">资料不足处标「待考」，不猜。死因官方未披露，任何具体病名都是推测；「第一条规则不要亏钱」话是真的，但年份不可考，所以不写年份。</div></div>
+</div>
+
+<h2 class="sec" style="margin-top:44px">主要来源</h2>
+<div class="doubt">
+<div class="d-item"><b>一次文献</b><div class="why">伯克希尔-哈撒韦官网致股东信全文（1977—2024，共 48 封）＋1957—1970 合伙事业信件 23 封，两批合计 <b>71 封 / 10,479 段 / 631,976 词</b>，站内可检索至段、可定位到 <code>?y=1989#p199</code> 与 <code>?p=19620124#p030</code>；《我的慈善承诺》（Giving Pledge，2010）；《The Superinvestors of Graham-and-Doddsville》（1984）。</div></div>
+<div class="d-item"><b>语料是怎么来的</b><div class="why">用 <code>corpus/fetch.py</code> 逐封抓官网原件：1977—1997 为 HTML、1998—2002 另有 PDF、2003 起为官方 PDF，机器抽取后按空行分段、逐段编号 p001 起，正文不改写不删节。1977 年前（1965—1976）官网无索引，未收。</div></div>
+<div class="d-item"><b>检索的边界</b><div class="why">索引只收英文原文的词（17,292 词条 / 252,891 条 posting / 26 个分片），中文查询搜不到；财务表格在抽取时被过滤，只保留叙述正文；PDF 版式复杂处（多栏、图注）可能有断句错位。凡引用请以「官网原件」链接为准。</div></div>
+<div class="d-item"><b>二次文献</b><div class="why">英文维基百科「Warren Buffett」（2026-12-02 版，180 余条脚注）；英文维基语录「Warren Buffett」（含 Sourced / Misattributed 分区）；《福布斯》《财富》《商业周刊》《纽约时报》《时代》原文转引。</div></div>
+<div class="d-item"><b>2026 年逝世相关</b><div class="why">CNBC、BBC、WSJ、NYT、华盛顿邮报、路透社 2026-12-01 讣告；CNBC 2026-11-07 三季度财报报道（营运利润 127.05 亿美元、单季回购 96 亿）。</div></div>
+</div>
+
+<h2 class="sec" style="margin-top:44px">已知的资料缺口</h2>
+<div class="doubt">
+<div class="d-item"><b>① 1965—1976 年的早期信件</b><div class="why">官网索引从 1977 年开始。此前内容需查汇编本或坎宁安版本。</div></div>
+<div class="d-item"><b>② 没有访谈语料库</b><div class="why">这份档案的骨架是「信 + 语录 + 决策」，不是「全访谈」。他公开露面数以千计，但目前没有像马斯克那样成规模的中文转写库，因此不做「每场精读」。</div></div>
+<div class="d-item"><b>③ 净资产是每日变动的</b><div class="why">1575 亿美元来自 Forbes 实时榜（2026-12-02），第 7 位的排名会随股价波动改变。</div></div>
+<div class="d-item"><b>④ 中文译名不统一</b><div class="why">See's 有「喜诗」/「时思」，Berkshire 有「伯克希尔」/「波克夏」，Gen Re 常译「通用再保险」。检索时需并列。</div></div>
+</div>
+
+<footer>
+  <div>本档案只收可核查内容。金句分 A（一次文献）与 B（可靠转述）两级，查不到出处的说法单列在「来源说明」页的存疑区，不混入正文。</div>
+  <div>主要来源：伯克希尔-哈撒韦官网致股东信、英文维基百科与维基语录、Forbes / Fortune / BusinessWeek / NYT / TIME 原文转引、CNBC 与路透 2026-12-01 报道。检索日期 2026-12-02。</div>
+  <div>信息架构参考乔木的马斯克全访谈站（elon.qiaomu.ai）：以「可按主题检索的语料 + 可追的时间线」组织人物档案。</div>
+</footer>
+</div><script src="assets/app.js"></script></body></html>

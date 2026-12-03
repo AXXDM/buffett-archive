@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全文检索 · 巴菲特档案</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body><div class="wrap">
+<header class="masthead">
+  <div class="mast-row">
+    <div>
+      <div class="mast-date">Reference Dossier · 1930—2026</div>
+      <div class="mast-title">巴菲特档案</div>
+      <div class="mast-sub">一封一封写出来的六十年 · 金句 / 时间线 / 致股东信 / 决策记录</div>
+    </div>
+  </div>
+  <nav class="top"><a href="index.html" class="">首页</a><a href="quotes.html" class="">语录</a><a href="timeline.html" class="">时间线</a><a href="letters.html" class="">致股东信</a><a href="partner.html" class="">合伙人信</a><a href="curated.html" class="">导读</a><a href="search.html" class="on">全文检索</a><a href="cases.html" class="">决策档案</a><a href="about.html" class="">来源说明</a></nav>
+</header>
+
+<h2 class="sec">全文检索 · 71 封 / 10,479 段 / 631,976 词</h2>
+<p class="sec-note">检索范围是两批原文的全文：1957—1970 合伙事业信件 23 封，1977—2024 致股东信 48 封。命中直接跳到那一段。</p>
+<div class="sbox">
+  <input id="q" type="search" placeholder="swimming naked / circle of competence / float cost">
+  <button id="go">检索</button>
+</div>
+<p class="shint" id="hint">多词用空格，默认取同时命中的段落；若为 0 则自动放宽为「任一命中」。索引只收英文字母词，中文查询无效。</p>
+<div id="res"></div>
+<script>
+const state={meta:null,shards:{},docs:{}};
+async function loadMeta(){
+  if(state.meta) return state.meta;
+  const r=await fetch('corpus/index/meta.json'); state.meta=await r.json(); return state.meta;
+}
+async function getShard(k){
+  if(state.shards[k]) return state.shards[k];
+  const r=await fetch('corpus/index/'+k+'.json'); const d=await r.json();
+  state.shards[k]=d; return d;
+}
+async function getDoc(path){
+  if(state.docs[path]) return state.docs[path];
+  const r=await fetch('corpus/'+path); const d=await r.json();
+  state.docs[path]=d; return d;
+}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hl(text,terms){
+  let out=esc(text);
+  for(const t of terms){
+    if(t.length<2) continue;
+    try{ out=out.replace(new RegExp('\\b('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\w*)','gi'),'<mark>$1</mark>'); }catch(e){}
+  }
+  return out;
+}
+function snippet(text,terms){
+  const low=text.toLowerCase();
+  let best=-1,bt=null;
+  for(const t of terms){ const i=low.indexOf(t); if(i>=0&&(best<0||i<best)){best=i;bt=t;} }
+  if(best<0) return text.slice(0,240)+(text.length>240?'…':'');
+  const s=Math.max(0,best-110), e=Math.min(text.length,best+bt.length+170);
+  return (s>0?'…':'')+text.slice(s,e)+(e<text.length?'…':'');
+}
+async function run(){
+  const qp=new URLSearchParams(location.search).get('q')||'';
+  const box=document.getElementById('q'); box.value=qp;
+  const res=document.getElementById('res'), hint=document.getElementById('hint');
+  if(!qp.trim()){ res.innerHTML=''; return; }
+  await loadMeta();
+  const stop=new Set(state.meta.stopwords||[]);
+  let terms=qp.toLowerCase().split(/\s+/).filter(t=>t.length>1&&!stop.has(t));
+  if(!terms.length) terms=qp.toLowerCase().split(/\s+/).filter(t=>t.length>1);
+  if(!terms.length){ res.innerHTML='<div class="sempty">至少输入 2 个字符。</div>'; return; }
+  res.innerHTML='<div class="sempty">检索中…</div>';
+  const groups=[];
+  for(const t of terms){
+    const key=/^[a-z]/.test(t)?t[0]:'_';
+    let data;
+    try{ data=await getShard(key); }catch(e){ continue; }
+    let posts=data[t]||[];
+    if(!posts.length){  // 精确无果才做前缀扩展
+      for(const k in data){ if(k.startsWith(t)){ posts=posts.concat(data[k]); } }
+    }
+    if(posts.length) groups.push({t,posts});
+  }
+  if(!groups.length){
+    res.innerHTML='<div class="sempty">没有命中。试试单个词，或换个拼写（索引只含英文原文）。</div>'; return;
+  }
+  const dec=p=>{ const i=p.indexOf(':'); return [state.meta.docs[p.slice(0,i)], p.slice(i+1)]; };
+  let sets=groups.map(g=>new Set(g.posts));
+  let ids=[...sets[0]];
+  for(let i=1;i<sets.length;i++) ids=ids.filter(x=>sets[i].has(x));
+  let mode='AND';
+  if(!ids.length){ // 降级为 OR
+    mode='OR'; const all=new Set();
+    sets.forEach(s=>s.forEach(x=>all.add(x)));
+    ids=[...all];
+  }
+  hint.textContent = ids.length
+    ? `命中 ${ids.length} 段（${mode} 逻辑）· 查询 ${terms.length} 个词`
+    : '';
+  if(!ids.length){ res.innerHTML='<div class="sempty">没有命中。试试单个词，或换个拼写（索引只含英文原文）。</div>'; return; }
+  const rows=[];
+  for(const id of ids.slice(0,120)){
+    const [info,pn]=dec(id);
+    if(!info) continue;
+    let doc;
+    try{ doc=await getDoc(info.path); }catch(e){ continue; }
+    const p=doc.paragraphs.find(x=>x.id==='p'+pn);
+    if(!p) continue;
+    const base = info.kind==='letter' ? 'letter/'+info.key : 'partner/'+info.key;
+    const tag = info.kind==='letter' ? info.key+' 年信' : info.label+'（'+info.key+'）';
+    rows.push(`<div class="sres"><div class="sy"><a href="${base}.html#p${pn}">${tag} · p${pn}</a></div>
+      <div class="st">${hl(snippet(p.text,terms),terms)}</div></div>`);
+  }
+  res.innerHTML=rows.join('')||'<div class="sempty">没有可显示的结果。</div>';
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('go').addEventListener('click',()=>{
+    const v=document.getElementById('q').value;
+    history.replaceState(null,'','?q='+encodeURIComponent(v)); run();
+  });
+  document.getElementById('q').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault();
+    const v=e.target.value; history.replaceState(null,'','?q='+encodeURIComponent(v)); run(); }});
+  run();
+});
+</script>
+
+<footer>
+  <div>本档案只收可核查内容。金句分 A（一次文献）与 B（可靠转述）两级，查不到出处的说法单列在「来源说明」页的存疑区，不混入正文。</div>
+  <div>主要来源：伯克希尔-哈撒韦官网致股东信、英文维基百科与维基语录、Forbes / Fortune / BusinessWeek / NYT / TIME 原文转引、CNBC 与路透 2026-12-01 报道。检索日期 2026-12-02。</div>
+  <div>信息架构参考乔木的马斯克全访谈站（elon.qiaomu.ai）：以「可按主题检索的语料 + 可追的时间线」组织人物档案。</div>
+</footer>
+</div><script src="assets/app.js"></script></body></html>

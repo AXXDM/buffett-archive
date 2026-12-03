@@ -1,0 +1,9 @@
+# 官网可重抓的原始文件，不入库
+corpus/raw/
+
+# 合伙信源 PDF 例外保留（官网已无此批，见 README）
+!corpus/raw_partner/
+
+__pycache__/
+*.pyc
+.DS_Store

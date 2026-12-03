@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首页 · 巴菲特档案</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body><div class="wrap">
+<header class="masthead">
+  <div class="mast-row">
+    <div>
+      <div class="mast-date">Reference Dossier · 1930—2026</div>
+      <div class="mast-title">巴菲特档案</div>
+      <div class="mast-sub">一封一封写出来的六十年 · 金句 / 时间线 / 致股东信 / 决策记录</div>
+    </div>
+  </div>
+  <nav class="top"><a href="index.html" class="on">首页</a><a href="quotes.html" class="">语录</a><a href="timeline.html" class="">时间线</a><a href="letters.html" class="">致股东信</a><a href="partner.html" class="">合伙人信</a><a href="curated.html" class="">导读</a><a href="search.html" class="">全文检索</a><a href="cases.html" class="">决策档案</a><a href="about.html" class="">来源说明</a></nav>
+</header>
+
+<section class="hero">
+  <h2>他不写书，只写信。<br>六十年，四十八封，一句一句把自己写清楚了。</h2>
+  <p>这份档案把三样东西放在一起：他说过的话（标了出处和证据等级）、他做过的决定（从 GEICO 到日本商社）、以及他每年写给股东的那封信。没有解读，只有原文和索引。</p>
+</section>
+
+<div class="stats">
+  <div class="stat"><b>96</b><span>岁 · 1930.8.30—2026.12.1</span></div>
+  <div class="stat"><b>19.7%</b><span>伯克希尔每股年化 · 1965—2025</span></div>
+  <div class="stat"><b>71</b><span>封原文入库 · 63.2 万词 · 可检索</span></div>
+  <div class="stat"><b>1575 亿</b><span>美元 · 去世时净资产（Forbes）</span></div>
+</div>
+
+<div class="grid">
+  <a class="card" href="quotes.html">
+    <div class="k">Quotes</div><h3>语录 39 条</h3>
+    <p>按六个主题分类，每条附英文原文与出处，A / B 分级，可搜索可筛选。</p>
+  </a>
+  <a class="card" href="timeline.html">
+    <div class="k">Timeline</div><h3>时间线 45 个节点</h3>
+    <p>从 11 岁买第一只股票，到 2026 年 12 月 1 日。关键节点用实心点标出。</p>
+  </a>
+  <a class="card" href="letters.html">
+    <div class="k">Letters</div><h3>致股东信全文 1977—2024</h3>
+    <p>四十八封，55.7 万词已入库，可搜、可定位到段。</p>
+  </a>
+  <a class="card" href="partner.html">
+    <div class="k">Partnership</div><h3>合伙事业信件 1957—1970</h3>
+    <p>二十三封，7.5 万词。二十六岁到四十岁写给合伙人的私信，比致股东信更早。</p>
+  </a>
+  <a class="card" href="curated.html">
+    <div class="k">Reading Path</div><h3>导读 32 段</h3>
+    <p>63 万词里真正改变判断的那些段。每条定位到年份和段号，摘句直接取自原文。</p>
+  </a>
+  <a class="card" href="cases.html">
+    <div class="k">Decisions</div><h3>决策档案 12 例</h3>
+    <p>喜诗、可乐、所罗门、BNSF、比亚迪、日本商社——每一笔背后的判断逻辑。</p>
+  </a>
+  <a class="card" href="quotes.html">
+    <div class="k">Misattributed</div><h3>8 条不是他说的</h3>
+    <p>「复利是世界第八大奇迹」不是他，「睡后收入」也不是。在来源说明页。</p>
+  </a>
+  <a class="card" href="about.html">
+    <div class="k">Method</div><h3>证据分级说明</h3>
+    <p>为什么同一句话，有的标 A 有的标 B；哪些数字两周内还会变。</p>
+  </a>
+</div>
+
+<h2 class="sec">今日一条</h2>
+<p class="sec-note">随机抽，刷新会换。</p>
+<div id="daily"></div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var pool=["价格是你付出的，价值是你得到的。|2008 年致股东信",
+  "只有当潮水退去，你才知道谁在裸泳。|1992 年致股东信",
+  "时间是好生意的朋友，是平庸生意的敌人。|1989 年致股东信",
+  "我们不为「动作」付钱，只为「做对」付钱。|1998 年股东大会",
+  "用合理的价格买一家伟大的公司，远胜于用极好的价格买一家普通的公司。|1989 年致股东信",
+  "如果你不愿意持有一只股票十年，那就连十分钟都不要持有。|1996 年致股东信"];
+  var pick=pool[Math.floor(Math.random()*pool.length)].split('|');
+  document.getElementById('daily').innerHTML='<div class="q"><div class="cn">'+pick[0]+'</div><div class="src"><span class="lv lvA">A</span>'+pick[1]+'</div></div>';
+});
+</script>
+
+<footer>
+  <div>本档案只收可核查内容。金句分 A（一次文献）与 B（可靠转述）两级，查不到出处的说法单列在「来源说明」页的存疑区，不混入正文。</div>
+  <div>主要来源：伯克希尔-哈撒韦官网致股东信、英文维基百科与维基语录、Forbes / Fortune / BusinessWeek / NYT / TIME 原文转引、CNBC 与路透 2026-12-01 报道。检索日期 2026-12-02。</div>
+  <div>信息架构参考乔木的马斯克全访谈站（elon.qiaomu.ai）：以「可按主题检索的语料 + 可追的时间线」组织人物档案。</div>
+</footer>
+</div><script src="assets/app.js"></script></body></html>
